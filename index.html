@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; background:black; overflow:hidden;">
+
+<iframe title="Big Screens V5"
+width="100%"
+height="100%"
+style="position:absolute; top:0; left:0; border:none;"
+src="https://app.powerbi.com/reportEmbed?reportId=544a9b67-ec9f-4174-b979-086258cff89e&autoAuth=true&ctid=5ead0606-c099-4f05-8f89-678def7a7951"
+allowFullScreen="true">
+</iframe>
+
+<audio id="ding" src="ding.mp3"></audio>
+
+<script>
+let lastCount = 0;
+
+async function checkBell() {
+    const response = await fetch("bell.json?" + new Date().getTime());
+    const data = await response.json();
+
+    if (data.count > lastCount) {
+        let diff = data.count - lastCount;
+
+        for (let i = 0; i < diff; i++) {
+            document.getElementById("ding").play();
+        }
+
+        lastCount = data.count;
+    }
+}
+
+setInterval(checkBell, 5000);
+</script>
+
+</body>
+</html>
